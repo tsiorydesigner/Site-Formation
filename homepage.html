@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormationPlus - Centre de Formation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo"><i class="fas fa-graduation-cap"></i> FormationPlus</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil" class="active">Accueil</a></li>
+            <li><a href="#cours">Formations</a></li>
+            <li><a href="#avantages">Avantages</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" onclick="openAuthModal('client')"><i class="fas fa-user"></i> Client</a></li>
+            <li><a href="#" onclick="openAuthModal('admin')"><i class="fas fa-shield-alt"></i> Admin</a></li>
+            <li id="logoutBtn" style="display:none"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT WRAPPER -->
+<div id="mainContent">
+
+<!-- HERO SECTION -->
+<section class="hero" id="accueil">
+    <div>
+        <h1>Developpez Vos Competences</h1>
+        <p>Formations professionnelles interactives avec modules pratiques et quiz</p>
+        <div class="cta-buttons">
+            <a href="#cours" class="btn btn-primary"><i class="fas fa-book-open"></i> Voir les Formations</a>
+            <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Contactez-nous</a>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="stats-container">
+        <div class="stat-item"><i class="fas fa-users"></i><div class="stat-number" data-target="2500">0</div><div class="stat-label">Apprenants Formes</div></div>
+        <div class="stat-item"><i class="fas fa-chalkboard-teacher"></i><div class="stat-number" data-target="25">0</div><div class="stat-label">Formateurs Experts</div></div>
+        <div class="stat-item"><i class="fas fa-certificate"></i><div class="stat-number" data-target="15">0</div><div class="stat-label">Annees Experience</div></div>
+        <div class="stat-item"><i class="fas fa-star"></i><div class="stat-number" data-target="98">0</div><div class="stat-label">% Satisfaction</div></div>
+    </div>
+</section>
+
+<!-- COURSES SECTION -->
+<section class="courses" id="cours">
+    <div class="section-title">
+        <h2>Nos Formations Interactives</h2>
+        <p>Cliquez sur une formation pour acceder aux modules et exercices pratiques</p>
+    </div>
+    <div class="courses-grid">
+
+        <!-- COURSE 1: ANGLAIS -->
+        <div class="course-card" onclick="openModal('anglais')">
+            <div class="course-icon"><i class="fas fa-language"></i></div>
+            <div class="course-content">
+                <h3>Anglais Debutant</h3>
+                <p>Apprenez l'anglais depuis zero avec exercices et quiz interactifs</p>
+                <div class="course-meta">
+                    <span class="course-duration"><i class="far fa-clock"></i> 3 mois</span>
+                    <span class="course-level">Debutant</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSE 2: FRANCAIS -->
+        <div class="course-card" onclick="openModal('francais')">
+            <div class="course-icon"><i class="fas fa-book"></i></div>
+            <div class="course-content">
+                <h3>Francais Debutant</h3>
+                <p>Maitrisez les bases du francais avec des activites pratiques</p>
+                <div class="course-meta">
+                    <span class="course-duration"><i class="far fa-clock"></i> 3 mois</span>
+                    <span class="course-level">Debutant</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSE 3: INFORMATIQUE -->
+        <div class="course-card" onclick="openModal('informatique')">
+            <div class="course-icon"><i class="fas fa-laptop-code"></i></div>
+            <div class="course-content">
+                <h3>Informatique Bureautique</h3>
+                <p>Word, Excel, PowerPoint - Exercices pratiques inclus</p>
+                <div class="course-meta">
+                    <span class="course-duration"><i class="far fa-clock"></i> 2 mois</span>
+                    <span class="course-level">Tous niveaux</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSE 4: MARKETING DIGITAL -->
+        <div class="course-card" onclick="openModal('marketing')">
+            <div class="course-icon"><i class="fas fa-bullhorn"></i></div>
+            <div class="course-content">
+                <h3>Marketing Digital</h3>
+                <p>S reseaux sociaux, publicite en ligne et strategie digitale</p>
+                <div class="course-meta">
+                    <span class="course-duration"><i class="far fa-clock"></i> 2 mois</span>
+                    <span class="course-level">Intermediaire</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSE 5: GESTION ENTREPRISE -->
+        <div class="course-card" onclick="openModal('gestion')">
+            <div class="course-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="course-content">
+                <h3>Gestion d'Entreprise</h3>
+                <p>Comptabilite, gestion et entrepreneurship pratique</p>
+                <div class="course-meta">
+                    <span class="course-duration"><i class="far fa-clock"></i> 3 mois</span>
+                    <span class="course-level">Intermediaire</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- COURSE 6: GRAPHISME -->
+        <div class="course-card" onclick="openModal('graphisme')">
+            <div class="course-icon"><i class="fas fa-palette"></i></div>
+            <div class="course-content">
+                <h3>Design Graphique</h3>
+                <p>Photoshop, Illustrator et creation visuelle professionnelle</p>
+                <div class="course-meta">
+                    <span class="course-duration"><i class="far fa-clock"></i> 3 mois</span>
+                    <span class="course-level">Debutant</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==================== MODAL ANGLAIS ==================== -->
+<div class="modal" id="modalAnglais">
+    <div class="modal-content">
+        <div class="modal-header" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">
+            <button class="modal-close" onclick="closeModal('anglais')">&times;</button>
+            <h2><i class="fas fa-language"></i> Anglais Debutant</h2>
+            <p>Modules interactifs avec quiz et exercices</p>
+        </div>
+        <div class="modal-body">
+            <div class="module-nav" id="navAnglais">
+                <button class="module-tab active" onclick="showModule('anglais',1)">Module 1</button>
+                <button class="module-tab" onclick="showModule('anglais',2)">Module 2</button>
+                <button class="module-tab" onclick="showModule('anglais',3)">Module 3</button>
+                <button class="module-tab" onclick="showModule('anglais',4)">Module 4</button>
+                <button class="module-tab" onclick="showModule('anglais',5)">Module 5</button>
+            </div>
+
+            <!-- MODULE 1 ANGLAIS -->
+            <div class="module-content active" id="anglais-1">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-font"></i> L'Alphabet Anglais</h4>
+                    <p>L'alphabet anglais compte 26 lettres: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+                    <p><strong>Prononciation:</strong> Chaque lettre a une prononciation specifique. Par exemple: "A" se prononce "ei", "B" se prononce "bi".</p>
+                    
+                    <h4 style="margin-top:1.5rem"><i class="fas fa-pencil-alt"></i> Exercice Pratique</h4>
+                    <p>Ecrivez la lettre manquante:</p>
+                    <p>A B C D _ F G H I _ K L M _ O P Q _ S T U V W X Y _</p>
+                    <input type="text" class="exercise-input" placeholder="Reponse (lettres sans espace)" id="ex-ang-1">
+                    <button class="btn-check" onclick="checkExercise('ex-ang-1','EJNZ','Exercice Alphabet')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-ang-1"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question"><i class="fas fa-question-circle"></i> Quiz: Combien de lettres dans l'alphabet anglais?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-1',false)"><i class="far fa-circle"></i> 24 lettres</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-1',true)"><i class="far fa-circle"></i> 26 lettres</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-1',false)"><i class="far fa-circle"></i> 28 lettres</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-ang-1')">Verifier ma reponse</button>
+                    <div class="quiz-feedback" id="fb-q-ang-1"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 2 ANGLAIS -->
+            <div class="module-content" id="anglais-2">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-hand-wave"></i> Salutations et Presentations</h4>
+                    <p><strong>Hello / Hi</strong> = Bonjour | <strong>Good morning</strong> = Bonjour (matin)</p>
+                    <p><strong>Good afternoon</strong> = Bon apres-midi | <strong>Good evening</strong> = Bonsoir</p>
+                    <p><strong>My name is...</strong> = Je m'appelle... | <strong>Nice to meet you</strong> = Enchante(e)</p>
+                    
+                    <h4 style="margin-top:1.5rem"><i class="fas fa-pencil-alt"></i> Traduisez ces phrases</h4>
+                    <p>1. Bonjour, comment allez-vous? = <input type="text" class="exercise-input" style="width:250px" id="ex-ang-2a" placeholder="Votre reponse en anglais"></p>
+                    <button class="btn-check" onclick="checkExercise('ex-ang-2a','Hello how are you','Traduction')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-ang-2a"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Que signifie "Nice to meet you"?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-2',false)"><i class="far fa-circle"></i> Au revoir</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-2',true)"><i class="far fa-circle"></i> Enchante de vous rencontrer</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-2',false)"><i class="far fa-circle"></i> Comment allez-vous?</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-ang-2')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-ang-2"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 3 ANGLAIS -->
+            <div class="module-content" id="anglais-3">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-hashtag"></i> Les Nombres (1-20)</h4>
+                    <p><strong>1 One</strong> | <strong>2 Two</strong> | <strong>3 Three</strong> | <strong>4 Four</strong> | <strong>5 Five</strong></p>
+                    <p><strong>6 Six</strong> | <strong>7 Seven</strong> | <strong>8 Eight</strong> | <strong>9 Nine</strong> | <strong>10 Ten</strong></p>
+                    <p><strong>11 Eleven</strong> | <strong>12 Twelve</strong> | <strong>13 Thirteen</strong> | <strong>14 Fourteen</strong> | <strong>15 Fifteen</strong></p>
+                    <p><strong>16 Sixteen</strong> | <strong>17 Seventeen</strong> | <strong>18 Eighteen</strong> | <strong>19 Nineteen</strong> | <strong>20 Twenty</strong></p>
+                    
+                    <h4 style="margin-top:1.5rem">Exercice: Ecrivez en chiffres</h4>
+                    <p>"Twelve + Eight" = <input type="text" class="exercise-input" style="width:80px" id="ex-ang-3" placeholder="?"></p>
+                    <button class="btn-check" onclick="checkExercise('ex-ang-3','20','Nombres')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-ang-3"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Comment ecrit-on "15" en anglais?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-3',false)"><i class="far fa-circle"></i> Fiveteen</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-3',true)"><i class="far fa-circle"></i> Fifteen</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-3',false)"><i class="far fa-circle"></i> Fifty</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-ang-3')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-ang-3"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 4 ANGLAIS -->
+            <div class="module-content" id="anglais-4">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-family-tree"></i> La Famille</h4>
+                    <p><strong>Mother/Mom</strong> = Mere | <strong>Father/Dad</strong> = Pere</p>
+                    <p><strong>Sister</strong> = Soeur | <strong>Brother</strong> = Frere</p>
+                    <p><strong>Grandmother</strong> = Grand-mere | <strong>Grandfather</strong> = Grand-pere</p>
+                    <p><strong>Uncle</strong> = Oncle | <strong>Aunt</strong> = Tante | <strong>Cousin</strong> = Cousin(e)</p>
+                    
+                    <h4 style="margin-top:1.5rem">Quiz Vocabulaire Famille</h4>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Comment dit-on "frere" en anglais?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-4',false)"><i class="far fa-circle"></i> Sister</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-4',true)"><i class="far fa-circle"></i> Brother</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-ang-4',false)"><i class="far fa-circle"></i> Father</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-ang-4')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-ang-4"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 5 ANGLAIS -->
+            <div class="module-content" id="anglais-5">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-trophy"></i> Evaluation Finale - Anglais</h4>
+                    <p>Cette evaluation teste vos connaissances des 4 premiers modules.</p>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-anglais" style="width:0%"></div></div>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Q1: "Bonjour" se dit...</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-a1',true)"><i class="far fa-circle"></i> Hello</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-a1',false)"><i class="far fa-circle"></i> Goodbye</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-a1"></div>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Q2: "Frere" en anglais = ?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-a2',false)"><i class="far fa-circle"></i> Sister</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-a2',true)"><i class="far fa-circle"></i> Brother</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-a2"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Q3: Combien de lettres dans l'alphabet?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-a3',true)"><i class="far fa-circle"></i> 26</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-a3',false)"><i class="far fa-circle"></i> 24</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-a3"></div>
+                </div>
+
+                <button class="btn-check" style="width:100%" onclick="checkFinalExam('anglais',['final-a1','final-a2','final-a3'])">
+                    <i class="fas fa-check-double"></i> Valider l'Evaluation
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL FRANCAIS ==================== -->
+<div class="modal" id="modalFrancais">
+    <div class="modal-content">
+        <div class="modal-header" style="background:linear-gradient(135deg,#ef4444,#dc2626)">
+            <button class="modal-close" onclick="closeModal('francais')">&times;</button>
+            <h2><i class="fas fa-book"></i> Francais Debutant</h2>
+            <p>Apprenez le francais pas a pas</p>
+        </div>
+        <div class="modal-body">
+            <div class="module-nav">
+                <button class="module-tab active" onclick="showModule('francais',1)">Module 1</button>
+                <button class="module-tab" onclick="showModule('francais',2)">Module 2</button>
+                <button class="module-tab" onclick="showModule('francais',3)">Module 3</button>
+                <button class="module-tab" onclick="showModule('francais',4)">Module 4</button>
+                <button class="module-tab" onclick="showModule('francais',5)">Module 5</button>
+            </div>
+
+            <!-- MODULE 1 FRANCAIS -->
+            <div class="module-content active" id="francais-1">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-font"></i> L'Alphabet Francais</h4>
+                    <p>L'alphabet francais a 26 lettres: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+                    <p><strong>Voyelles:</strong> A E I O U Y | <strong>Consonnes:</strong> B C D F G H J K L M N P Q R S T V W X Z</p>
+                    
+                    <h4 style="margin-top:1.5rem">Exercice</h4>
+                    <p>Combien de voyelles y a-t-il dans "FORMATION"? <input type="text" class="exercise-input" style="width:60px" id="ex-fr-1" placeholder="?"></p>
+                    <button class="btn-check" onclick="checkExercise('ex-fr-1','5','Voyelles')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-fr-1"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Quelle est une voyelle?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-1',true)"><i class="far fa-circle"></i> A</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-1',false)"><i class="far fa-circle"></i> B</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-1',false)"><i class="far fa-circle"></i> C</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-fr-1')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-fr-1"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 2 FRANCAIS -->
+            <div class="module-content" id="francais-2">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-hand-wave"></i> Les Salutations</h4>
+                    <p><strong>Bonjour</strong> = Salutation formelle | <strong>Salut</strong> = Salutation informelle</p>
+                    <p><strong>Bonsoir</strong> = Le soir | <strong>Bonne nuit</strong> = Avant de dormir</p>
+                    <p><strong>Au revoir</strong> = Pour dire au revoir | <strong>A bientot</strong> = On se reverra bientot</p>
+                    <p><strong>Comment allez-vous?</strong> = Comment ca va? | <strong>Ca va bien</strong> = Je vais bien</p>
+                    
+                    <h4 style="margin-top:1.5rem">Exercice: Completez</h4>
+                    <p>- Bonjour! - ... <input type="text" class="exercise-input" style="width:150px" id="ex-fr-2" placeholder="Reponse"></p>
+                    <button class="btn-check" onclick="checkExercise('ex-fr-2','bonjour','Salutations')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-fr-2"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Quand utilise-t-on "Bonsoir"?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-2',false)"><i class="far fa-circle"></i> Le matin</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-2',true)"><i class="far fa-circle"></i> Le soir</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-2',false)"><i class="far fa-circle"></i> La nuit</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-fr-2')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-fr-2"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 3 FRANCAIS -->
+            <div class="module-content" id="francais-3">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-list-ol"></i> Les Nombres (1-20)</h4>
+                    <p><strong>1 Un</strong> | <strong>2 Deux</strong> | <strong>3 Trois</strong> | <strong>4 Quatre</strong> | <strong>5 Cinq</strong></p>
+                    <p><strong>6 Six</strong> | <strong>7 Sept</strong> | <strong>8 Huit</strong> | <strong>9 Neuf</strong> | <strong>10 Dix</strong></p>
+                    <p><strong>11 Onze</strong> | <strong>12 Douze</strong> | <strong>13 Treize</strong> | <strong>14 Quatorze</strong> | <strong>15 Quinze</strong></p>
+                    <p><strong>16 Seize</strong> | <strong>17 Dix-sept</strong> | <strong>18 Dix-huit</strong> | <strong>19 Dix-neuf</strong> | <strong>20 Vingt</strong></p>
+                    
+                    <h4 style="margin-top:1.5rem">Exercice</h4>
+                    <p>Dix + Dix = <input type="text" class="exercise-input" style="width:100px" id="ex-fr-3" placeholder="En lettres"></p>
+                    <button class="btn-check" onclick="checkExercise('ex-fr-3','vingt','Nombres')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-fr-3"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Comment ecrit-on 12 en lettres?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-3',false)"><i class="far fa-circle"></i> Dixe</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-3',true)"><i class="far fa-circle"></i> Douze</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-3',false)"><i class="far fa-circle"></i> Dize</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-fr-3')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-fr-3"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 4 FRANCAIS -->
+            <div class="module-content" id="francais-4">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-pen-fancy"></i> Les Verbes Etre et Avoir</h4>
+                    <p><strong>ETRE (Present):</strong></p>
+                    <p>Je suis | Tu es | Il/Elle est | Nous sommes | Vous etes | Ils/Elles sont</p>
+                    <p><strong>AVOIR (Present):</strong></p>
+                    <p>J'ai | Tu as | Il/Elle a | Nous avons | Vous avez | Ils/Elles ont</p>
+                    
+                    <h4 style="margin-top:1.5rem">Exercice: Conjuguez</h4>
+                    <p>Je ___ (etre) heureux. <input type="text" class="exercise-input" style="width:80px" id="ex-fr-4" placeholder="?"></p>
+                    <button class="btn-check" onclick="checkExercise('ex-fr-4','suis','Conjugaison')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-fr-4"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">"Tu ___ un stylo" (verbe avoir)</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-4',false)"><i class="far fa-circle"></i> es</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-4',true)"><i class="far fa-circle"></i> as</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-fr-4',false)"><i class="far fa-circle"></i> a</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-fr-4')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-fr-4"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 5 FRANCAIS -->
+            <div class="module-content" id="francais-5">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-trophy"></i> Evaluation Finale - Francais</h4>
+                    <p>Testez vos connaissances!</p>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-francais" style="width:0%"></div></div>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Q1: "Hello" en francais = ?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-f1',true)"><i class="far fa-circle"></i> Bonjour</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-f1',false)"><i class="far fa-circle"></i> Au revoir</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-f1"></div>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Q2: "Je ___ professeur" (etre)</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-f2',true)"><i class="far fa-circle"></i> suis</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-f2',false)"><i class="far fa-circle"></i> es</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-f2"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Q3: 15 en lettres = ?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-f3',true)"><i class="far fa-circle"></i> Quinze</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-f3',false)"><i class="far fa-circle"></i> Cinquante</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-f3"></div>
+                </div>
+
+                <button class="btn-check" style="width:100%" onclick="checkFinalExam('francais',['final-f1','final-f2','final-f3'])">
+                    <i class="fas fa-check-double"></i> Valider l'Evaluation
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL INFORMATIQUE ==================== -->
+<div class="modal" id="modalInformatique">
+    <div class="modal-content">
+        <div class="modal-header" style="background:linear-gradient(135deg,#10b981,#059669)">
+            <button class="modal-close" onclick="closeModal('informatique')">&times;</button>
+            <h2><i class="fas fa-laptop-code"></i> Informatique Bureautique</h2>
+            <p>Word, Excel, PowerPoint - Exercices pratiques</p>
+        </div>
+        <div class="modal-body">
+            <div class="module-nav">
+                <button class="module-tab active" onclick="showModule('informatique',1)">Module 1</button>
+                <button class="module-tab" onclick="showModule('informatique',2)">Module 2</button>
+                <button class="module-tab" onclick="showModule('informatique',3)">Module 3</button>
+                <button class="module-tab" onclick="showModule('informatique',4)">Module 4</button>
+                <button class="module-tab" onclick="showModule('informatique',5)">Module 5</button>
+            </div>
+
+            <!-- MODULE 1 INFORMATIQUE -->
+            <div class="module-content active" id="informatique-1">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-desktop"></i> Introduction a l'Ordinateur</h4>
+                    <p><strong>Composants principaux:</strong></p>
+                    <p><i class="fas fa-desktop"></i> <strong>Unite centrale (UC):</strong> Le cerveau de l'ordinateur</p>
+                    <p><i class="fas fa-tv"></i> <strong>Ecran/Monitor:</strong> Affiche les informations</p>
+                    <p><i class="fas fa-keyboard"></i> <strong>Clavier:</strong> Pour saisir du texte</p>
+                    <p><i class="fas fa-mouse"></i> <strong>Souris:</strong> Pour naviguer et cliquer</p>
+                    
+                    <h4 style="margin-top:1.5rem">Quiz</h4>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Quel peripherique sert a saisir du texte?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-1',true)"><i class="far fa-circle"></i> Clavier</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-1',false)"><i class="far fa-circle"></i> Souris</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-1',false)"><i class="far fa-circle"></i> Ecran</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-info-1')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-info-1"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 2 INFORMATIQUE -->
+            <div class="module-content" id="informatique-2">
+                <div class="lesson-box">
+                    <h4><i class="fab fa-windows"></i> Windows - Les Bases</h4>
+                    <p><strong>Bureau (Desktop):</strong> Ecran principal avec icones</p>
+                    <p><strong>Menu Demarrer:</strong> Acceder aux programmes</p>
+                    <p><strong>Barre des taches:</strong> En bas de l'ecran</p>
+                    <p><strong>Explorateur de fichiers:</strong> Gerer vos documents</p>
+                    <p><strong>Raccourcis importants:</strong></p>
+                    <p>Ctrl+C = Copier | Ctrl+V = Coller | Ctrl+X = Couper | Ctrl+S = Sauvegarder</p>
+                    
+                    <h4 style="margin-top:1.5rem">Exercice</h4>
+                    <p>Quel raccourci permet de COPIER? <input type="text" class="exercise-input" style="width:100px" id="ex-info-2" placeholder="Ctrl+?"></p>
+                    <button class="btn-check" onclick="checkExercise('ex-info-2','ctrl+c','Raccourcis')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-info-2"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Quel raccourci sauvegarde un fichier?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-2',false)"><i class="far fa-circle"></i> Ctrl+C</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-2',true)"><i class="far fa-circle"></i> Ctrl+S</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-2',false)"><i class="far fa-circle"></i> Ctrl+V</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-info-2')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-info-2"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 3 INFORMATIQUE - WORD -->
+            <div class="module-content" id="informatique-3">
+                <div class="lesson-box">
+                    <h4><i class="fab fa-microsoft"></i> Microsoft Word</h4>
+                    <p><strong>Onglet Accueil:</strong> Police, taille, gras, italique, souligne</p>
+                    <p><strong>Onglet Insertion:</strong> Images, tableaux, formes</p>
+                    <p><strong>Onglet Mise en page:</strong> Marges, orientation, colonnes</p>
+                    <p><strong>Mise en forme rapide:</strong></p>
+                    <p><strong>Ctrl+B</strong> = Gras | <strong>Ctrl+I</strong> = Italique | <strong>Ctrl+U</strong> = Souligne</p>
+                    
+                    <h4 style="margin-top:1.5rem">Quiz Word</h4>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-comment">Pour mettre un texte en GRAS, on utilise:</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-3',true)"><i class="far fa-circle"></i> Ctrl+B</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-3',false)"><i class="far fa-circle"></i> Ctrl+I</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-3',false)"><i class="far fa-circle"></i> Ctrl+U</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-info-3')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-info-3"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 4 INFORMATIQUE - EXCEL -->
+            <div class="module-content" id="informatique-4">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-table"></i> Microsoft Excel</h4>
+                    <p><strong>Cellule:</strong> Intersection d'une ligne et colonne (ex: A1, B2)</p>
+                    <p><strong>Formules de base:</strong></p>
+                    <p>=SOMME(A1:A5) ou =SUM(A1:A5) → Additionne les cellules</p>
+                    <p>=MOYENNE(A1:A5) ou =AVERAGE(A1:A5) → Calcule la moyenne</p>
+                    <p>=MAX(A1:A5) → Valeur maximum | =MIN(A1:A5) → Valeur minimum</p>
+                    
+                    <h4 style="margin-top:1.5rem">Exercice</h4>
+                    <p>Quelle formule additionne les cellules A1 a A10? <input type="text" class="exercise-input" style="width:180px" id="ex-info-4" placeholder="=..."></p>
+                    <button class="btn-check" onclick="checkExercise('ex-info-4','=somme(a1:a10)','Excel')">Verifier</button>
+                    <div class="exercise-result" id="res-ex-info-4"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">A quoi sert =MOYENNE()?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-4',false)"><i class="far fa-circle"></i> Additionner</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-4',true)"><i class="far fa-circle"></i> Calculer la moyenne</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-info-4',false)"><i class="far fa-circle"></i> Compter</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-info-4')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-info-4"></div>
+                </div>
+            </div>
+
+            <!-- MODULE 5 INFORMATIQUE - EVALUATION -->
+            <div class="module-content" id="informatique-5">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-trophy"></i> Evaluation Finale - Informatique</h4>
+                    <p>Testez vos competences bureautiques!</p>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-informatique" style="width:0%"></div></div>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Q1: Raccourci pour COPIER?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-i1',true)"><i class="far fa-circle"></i> Ctrl+C</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-i1',false)"><i class="far fa-circle"></i> Ctrl+V</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-i1"></div>
+                </div>
+                
+                <div class="quiz-container">
+                    <div class="quiz-question">Q2: Dans Word, Gras = ?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-i2',true)"><i class="far fa-circle"></i> Ctrl+B</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-i2',false)"><i class="far fa-circle"></i> Ctrl+I</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-i2"></div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="quiz-question">Q3: Quel peripherique pour saisir du texte?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-i3',true)"><i class="far fa-circle"></i> Clavier</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-i3',false)"><i class="far fa-circle"></i> Souris</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-i3"></div>
+                </div>
+
+                <button class="btn-check" style="width:100%" onclick="checkFinalExam('informatique',['final-i1','final-i2','final-i3'])">
+                    <i class="fas fa-check-double"></i> Valider l'Evaluation
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL MARKETING ==================== -->
+<div class="modal" id="modalMarketing">
+    <div class="modal-content">
+        <div class="modal-header" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">
+            <button class="modal-close" onclick="closeModal('marketing')">&times;</button>
+            <h2><i class="fas fa-bullhorn"></i> Marketing Digital</h2>
+            <p>Reseaux sociaux et publicite en ligne</p>
+        </div>
+        <div class="modal-body">
+            <div class="module-nav">
+                <button class="module-tab active" onclick="showModule('marketing',1)">Module 1</button>
+                <button class="module-tab" onclick="showModule('marketing',2)">Module 2</button>
+                <button class="module-tab" onclick="showModule('marketing',3)">Module 3</button>
+                <button class="module-tab" onclick="showModule('marketing',4)">Module 4</button>
+                <button class="module-tab" onclick="showModule('marketing',5)">Module 5</button>
+            </div>
+
+            <div class="module-content active" id="marketing-1">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-globe"></i> Introduction au Marketing Digital</h4>
+                    <p><strong>Marketing digital:</strong> Promouvoir des produits/services via internet</p>
+                    <p><strong>Canaux principaux:</strong></p>
+                    <p><i class="fab fa-facebook"></i> Facebook | <i class="fab fa-instagram"></i> Instagram | <i class="fab fa-twitter"></i> Twitter/X</p>
+                    <p><i class="fab fa-linkedin"></i> LinkedIn | <i class="fab fa-youtube"></i> YouTube | <i class="fab fa-whatsapp"></i> WhatsApp</p>
+                    <p><strong>Objectifs:</strong> Visibilite, Engagement, Conversion, Fidelisation</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Le marketing digital utilise quel canal principal?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-1',true)"><i class="far fa-circle"></i> Internet</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-1',false)><i class="far fa-circle"></i> Television</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-1',false)"><i class="far fa-circle"></i> Radio</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-mkt-1')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-mkt-1"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="marketing-2">
+                <div class="lesson-box">
+                    <h4><i class="fab fa-facebook"></i> Marketing Facebook & Instagram</h4>
+                    <p><strong>Page Facebook professionnelle:</strong> Photo de profil, description, coordonnees</p>
+                    <p><strong>Types de contenu:</strong> Photos, Videos, Stories, Reels, Posts</p>
+                    <p><strong>Facebook Ads:</strong> Publicites ciblees par age, localisation, interets</p>
+                    <p><strong>Instagram Business:</strong> Shopping, Reels, IGTV, Stories</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Quel format est populaire sur Instagram?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-2',true)"><i class="far fa-circle"></i> Reels</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-2',false)"><i class="far fa-circle"></i> Articles longs</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-mkt-2')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-mkt-2"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="marketing-3">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-ad"></i> Publicite en Ligne (Ads)</h4>
+                    <p><strong>PPC (Pay Per Click):</strong> Payer a chaque clic</p>
+                    <p><strong>Cible demographique:</strong> Age, genre, localisation</p>
+                    <p><strong>Cible comportementale:</strong> Interets, comportements d'achat</p>
+                    <p><strong>Retargeting:</strong> Relancer les visiteurs de votre site</p>
+                    <p><strong>KPIs importants:</strong> CPM (cout mille vues), CPC (cout clic), CTR (taux clic), ROAS (retour investissement)</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Que signifie PPC?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-3',true)"><i class="far fa-circle"></i> Pay Per Click</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-3',false)"><i class="far fa-circle"></i> Public Post Click</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-mkt-3')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-mkt-3"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="marketing-4">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-envelope"></i> Email Marketing</h4>
+                    <p><strong>Liste de diffusion:</strong> Collection d'emails de clients/prospects</p>
+                    <p><strong>Newsletter:</strong> Email regulier avec actualites/offres</p>
+                    <p><strong>Email automation:</strong> Emails automatiques (bienvenue, panier abandonne)</p>
+                    <p><strong>Bonnes pratiques:</strong> Objet accrocheur, appel a l'action clair, design mobile-friendly</p>
+                    <p><strong>Taux d'ouverture moyen:</strong> 20-25% | <strong>Taux de clic moyen:</strong> 2-3%</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Quel est un bon taux d'ouverture email?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-4',true)"><i class="far fa-circle"></i> 20-25%</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-4',false)"><i class="far fa-circle"></i> 5%</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-mkt-4',false)"><i class="far fa-circle"></i> 80%</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-mkt-4')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-mkt-4"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="marketing-5">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-trophy"></i> Evaluation - Marketing Digital</h4>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-marketing" style="width:0%"></div></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q1: PPC signifie?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-m1',true)"><i class="far fa-circle"></i> Pay Per Click</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-m1',false)"><i class="far fa-circle"></i> Public Post Click</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-m1"></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q2: Format populaire Instagram?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-m2',true)"><i class="far fa-circle"></i> Reels</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-m2',false)"><i class="far fa-circle"></i> PDF</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-m2"></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q3: Marketing digital utilise?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-m3',true)"><i class="far fa-circle"></i> Internet</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-m3',false)"><i class="far fa-circle"></i> Radio uniquement</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-m3"></div>
+                </div>
+                <button class="btn-check" style="width:100%" onclick="checkFinalExam('marketing',['final-m1','final-m2','final-m3'])">
+                    <i class="fas fa-check-double"></i> Valider
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL GESTION ==================== -->
+<div class="modal" id="modalGestion">
+    <div class="modal-content">
+        <div class="modal-header" style="background:linear-gradient(135deg,#f59e0b,#d97706)">
+            <button class="modal-close" onclick="closeModal('gestion')">&times;</button>
+            <h2><i class="fas fa-chart-line"></i> Gestion d'Entreprise</h2>
+            <p>Comptabilite et entrepreneurship</p>
+        </div>
+        <div class="modal-body">
+            <div class="module-nav">
+                <button class="module-tab active" onclick="showModule('gestion',1)">Module 1</button>
+                <button class="module-tab" onclick="showModule('gestion',2)">Module 2</button>
+                <button class="module-tab" onclick="showModule('gestion',3)">Module 3</button>
+                <button class="module-tab" onclick="showModule('gestion',4)">Module 4</button>
+                <button class="module-tab" onclick="showModule('gestion',5)">Module 5</button>
+            </div>
+
+            <div class="module-content active" id="gestion-1">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-building"></i> Introduction a la Gestion</h4>
+                    <p><strong>Gestion:</strong> Art de diriger et organiser une entreprise</p>
+                    <p><strong>4 Fonctions principales:</strong></p>
+                    <p><i class="fas fa-bullseye"></i> <strong>Planification:</strong> Definir objectifs et strategies</p>
+                    <p><i class="fas fa-users-cog"></i> <strong>Organisation:</strong> Structurer les ressources</p>
+                    <p><i class="fas fa-user-tie"></i> <strong>Direction:</strong> Motiver et encadrer</p>
+                    <p><i class="fas fa-chart-bar"></i> <strong>Controle:</strong> Suivre et evaluer les resultats</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Quelle fonction consiste a definir les objectifs?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-1',true)"><i class="far fa-circle"></i> Planification</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-1',false)"><i class="far fa-circle"></i> Controle</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-gest-1')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-gest-1"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="gestion-2">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-calculator"></i> Comptabilite Generale</h4>
+                    <p><strong>Compte de resultat:</strong> Charges vs Produits</p>
+                    <p><strong>Bilan:</strong> Actif (ce que possede) vs Passif (ce que doit)</p>
+                    <p><strong>Plan comptable:</strong> Classe 1-5 Compte de bilan, Classe 6-7 Compte de resultat</p>
+                    <p><strong>Principe partie double:</strong> Chaque operation affecte 2 comptes</p>
+                    <p><strong>Exemple:</strong> Achat marchandise 100€ cash → Debit Achats 100 / Credit Banque 100</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Le Bilan montre?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-2',true)"><i class="far fa-circle"></i> Actif et Passif</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-2',false)"><i class="far fa-circle"></i> Uniquement les ventes</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-gest-2')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-gest-2"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="gestion-3">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-lightbulb"></i> Entrepreneurship</h4>
+                    <p><strong>Business Plan:</strong> Document presentant votre projet</p>
+                    <p><strong>Etude de marche:</strong> Analyser clients, concurrents, environnement</p>
+                    <p><strong>SWOT:</strong> Forces, Faiblesses, Opportunites, Menaces</p>
+                    <p><strong>Types d'entreprises:</strong> EI, EURL, SARL, SAS, SA</p>
+                    <p><strong>Financement:</strong> Apport personnel, banque, investisseurs, crowdfunding</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Que signifie SWOT?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-3',true)"><i class="far fa-circle"></i> Strengths Weaknesses Opportunities Threats</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-3',false)"><i class="far fa-circle"></i> Sales Work Organization Team</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-gest-3')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-gest-3"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="gestion-4">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-money-bill-wave"></i> Gestion Financiere</h4>
+                    <p><strong>Tresorerie:</strong> Argent disponible</p>
+                    <p><strong>BFR (Besoin en Fonds de Roulement):</strong> Argent necessaire pour l'exploitation</p>
+                    <p><strong>Seuil de rentabilite:</strong> CA minimum pour ne pas perdre d'argent</p>
+                    <p><strong>Marge brute:</strong> PV - Cout d'achat</p>
+                    <p><strong>Taux de marge:</strong> (Marge brute / CA) x 100</p>
+                    <p><strong>Exercice:</strong> Si PV=100€, Cout=60€ → Marge=40€, Taux marge=40%</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Si PV=100€ et Cout=70€, quelle est la marge?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-4',true)"><i class="far fa-circle"></i> 30€</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-4',false)"><i class="far fa-circle"></i> 70€</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-gest-4',false)"><i class="far fa-circle"></i> 100€</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-gest-4')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-gest-4"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="gestion-5">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-trophy"></i> Evaluation - Gestion</h4>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-gestion" style="width:0%"></div></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q1: Fonction pour definir objectifs?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-g1',true)"><i class="far fa-circle"></i> Planification</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-g1',false)"><i class="far fa-circle"></i> Controle</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-g1"></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q2: PV=100€, Cout=60€, marge=?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-g2',true)"><i class="far fa-circle"></i> 40€</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-g2',false)"><i class="far fa-circle"></i> 60€</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-g2"></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q3: Bilan = Actif et...?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-g3',true)"><i class="far fa-circle"></i> Passif</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-g3',false)"><i class="far fa-circle"></i> Profit</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-g3"></div>
+                </div>
+                <button class="btn-check" style="width:100%" onclick="checkFinalExam('gestion',['final-g1','final-g2','final-g3'])">
+                    <i class="fas fa-check-double"></i> Valider
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== MODAL GRAPHISME ==================== -->
+<div class="modal" id="modalGraphisme">
+    <div class="modal-content">
+        <div class="modal-header" style="background:linear-gradient(135deg,#ec4899,#db2777)">
+            <button class="modal-close" onclick="closeModal('graphisme')">&times;</button>
+            <h2><i class="fas fa-palette"></i> Design Graphique</h2>
+            <p>Photoshop, Illustrator, creation visuelle</p>
+        </div>
+        <div class="modal-body">
+            <div class="module-nav">
+                <button class="module-tab active" onclick="showModule('graphisme',1)">Module 1</button>
+                <button class="module-tab" onclick="showModule('graphisme',2)">Module 2</button>
+                <button class="module-tab" onclick="showModule('graphisme',3)">Module 3</button>
+                <button class="module-tab" onclick="showModule('graphisme',4)">Module 4</button>
+                <button class="module-tab" onclick="showModule('graphisme',5)">Module 5</button>
+            </div>
+
+            <div class="module-content active" id="graphisme-1">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-shapes"></i> Les Bases du Design</h4>
+                    <p><strong>Couleurs primaires:</strong> Rouge, Bleu, Jaune</p>
+                    <p><strong>Couleurs secondaires:</strong> Orange (Rouge+Jaune), Vert (Bleu+Jaune), Violet (Rouge+Bleu)</p>
+                    <p><strong>Cercle chromatique:</strong> Outil pour choisir des harmonies de couleurs</p>
+                    <p><strong>Typographie:</strong> Police, taille, graisse, interligne</p>
+                    <p><strong>Polices categories:</strong> Serif (avec empattements), Sans-serif (sans empattements), Script, Display</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Quelles sont les couleurs primaires?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-1',true)"><i class="far fa-circle"></i> Rouge, Bleu, Jaune</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-1',false)"><i class="far fa-circle"></i> Rouge, Vert, Bleu</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-graph-1')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-graph-1"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="graphisme-2">
+                <div class="lesson-box">
+                    <h4><i class="fab fa-adobe"></i> Adobe Photoshop - Initiation</h4>
+                    <p><strong>Calques (Layers):</strong> Elements superposes comme des feuilles transparentes</p>
+                    <p><strong>Outils essentiels:</strong></p>
+                    <p><i class="fas fa-crop-alt"></i> Recadrage | <i class="fas fa-pencil-alt"></i> Pinceau | <i class="fas fa-eraser"></i> Gomme</p>
+                    <p><i class="fas fa-eye-dropper"></i> Pipette | <i class="fas fa-font"></i> Texte | <i class="fas fa-vector-square"></i> Selection</p>
+                    <p><strong>Formats:</strong> PSD (edition), JPEG (photo), PNG (transparence), GIF (animation)</p>
+                    <p><strong>Resolution:</strong> 72 dpi (web), 300 dpi (impression)</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Pour le web, quelle resolution utiliser?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-2',true)"><i class="far fa-circle"></i> 72 dpi</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-2',false)"><i class="far fa-circle"></i> 300 dpi</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-graph-2')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-graph-2"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="graphisme-3">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-bezier-curve"></i> Adobe Illustrator - Vectoriel</h4>
+                    <p><strong>Vectoriel vs Bitmap:</strong> Vectoriel = redimensionnable sans perte de qualite</p>
+                    <p><strong>Chemins (Paths):</strong> Lignes definies par points d'ancrage</p>
+                    <p><strong>Formes de base:</strong> Rectangle, Ellipse, Polygone, Etoile, Ligne</p>
+                    <p><strong>Plume (Pen Tool):</strong> Creer des courbes complexes</p>
+                    <p><strong>Applications:</strong> Logos, icones, illustrations, mise en page, packaging</p>
+                    <p><strong>Format AI:</strong> Format natif Illustrator, modifiable</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Avantage du vectoriel?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-3',true)"><i class="far fa-circle"></i> Redimensionnable sans perte</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-3',false)"><i class="far fa-circle"></i> Plus petit poids</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-graph-3')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-graph-3"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="graphisme-4">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-object-group"></i> Composition et Mise en Page</h4>
+                    <p><strong>Regle des tiers:</strong> Diviser l'image en 9 parties egales</p>
+                    <p><strong>Equilibre:</strong> Symetrique ou asymetrique</p>
+                    <p><strong>Hierarchie visuelle:</strong> Guider l'oeil du spectateur</p>
+                    <p><strong>Espace negatif:</strong> Vide autour des elements, important pour la lisibilite</p>
+                    <p><strong>Grille:</strong> Structure pour aligner les elements</p>
+                    <p><strong>Contraste:</strong> Taille, couleur, forme pour creer de l'interet</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">La regle des tiers divise l'image en combien de parties?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-4',true)"><i class="far fa-circle"></i> 9 parties</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-4',false)"><i class="far fa-circle"></i> 4 parties</div>
+                        <div class="quiz-option" onclick="selectOption(this,'q-graph-4',false)"><i class="far fa-circle"></i> 6 parties</div>
+                    </div>
+                    <button class="btn-check" onclick="checkQuiz('q-graph-4')">Verifier</button>
+                    <div class="quiz-feedback" id="fb-q-graph-4"></div>
+                </div>
+            </div>
+
+            <div class="module-content" id="graphisme-5">
+                <div class="lesson-box">
+                    <h4><i class="fas fa-trophy"></i> Evaluation - Design Graphique</h4>
+                    <div class="progress-bar"><div class="progress-fill" id="prog-graphisme" style="width:0%"></div></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q1: Couleurs primaires?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-gr1',true)"><i class="far fa-circle"></i> Rouge, Bleu, Jaune</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-gr1',false)"><i class="far fa-circle"></i> RGB</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-gr1"></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q2: Resolution web?</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-gr2',true)"><i class="far fa-circle"></i> 72 dpi</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-gr2',false)"><i class="far fa-circle"></i> 150 dpi</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-gr2"></div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-question">Q3: Regle des tiers = ? parties</div>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(this,'final-gr3',true)"><i class="far fa-circle"></i> 9</div>
+                        <div class="quiz-option" onclick="selectOption(this,'final-gr3',false)"><i class="far fa-circle"></i> 6</div>
+                    </div>
+                    <div class="quiz-feedback" id="fb-final-gr3"></div>
+                </div>
+                <button class="btn-check" style="width:100%" onclick="checkFinalExam('graphisme',['final-gr1','final-gr2','final-gr3'])">
+                    <i class="fas fa-check-double"></i> Valider
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURES SECTION -->
+<section class="features" id="avantages">
+    <div class="features-container">
+        <div class="section-title">
+            <h2>Pourquoi Nous Choisir?</h2>
+            <p>Des formations de qualite avec suivi personnalise</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-user-tie"></i></div>
+                <h3>Formateurs Experts</h3>
+                <p>Professionnels experimentes et passionnes</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-laptop"></i></div>
+                <h3>Modules Interactifs</h3>
+                <p>Quiz, exercices et contenu pratique</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                <h3>Certification</h3>
+                <p>Diplomes reconnus sur le marche</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3>Horaires Flexibles</h3>
+                <p>Cours adaptes a votre emploi du temps</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-euro-sign"></i></div>
+                <h3>Tarifs Accessibles</h3>
+                <p>Qualite a prix competitif</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>Support 7j/7</h3>
+                <p>Accompagnement continu</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+    <div class="contact-container">
+        <div class="section-title">
+            <h2>Contactez-Nous</h2>
+            <p>Inscrivez-vous ou posez vos questions</p>
+        </div>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Prenom *</label>
+                    <input type="text" required placeholder="Votre prenom">
+                </div>
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" required placeholder="Votre nom">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Telephone</label>
+                    <input type="tel" placeholder="+225 XX XX XX XX XX">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Formation souhaitee *</label>
+                <select required>
+                    <option value="">-- Selectionnez --</option>
+                    <option>Anglais Debutant</option>
+                    <option>Francais Debutant</option>
+                    <option>Informatique Bureautique</option>
+                    <option>Marketing Digital</option>
+                    <option>Gestion d'Entreprise</option>
+                    <option>Design Graphique</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea rows="4" placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Envoyer</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3><i class="fas fa-graduation-cap"></i> FormationPlus</h3>
+            <p>Votre partenaire formation</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        <div class="footer-section">
+            <h3>Formations</h3>
+            <a href="#" onclick="openModal('anglais')">Anglais</a>
+            <a href="#" onclick="openModal('francais')">Francais</a>
+            <a href="#" onclick="openModal('informatique')">Informatique</a>
+            <a href="#" onclick="openModal('marketing')">Marketing</a>
+            <a href="#" onclick="openModal('gestion')">Gestion</a>
+            <a href="#" onclick="openModal('graphisme')">Graphisme</a>
+        </div>
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Abidjan, Cote d'Ivoire</p>
+            <p><i class="fas fa-phone"></i> +225 07 00 00 00 00</p>
+            <p><i class="fas fa-envelope"></i> contact@formationplus.ci</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 FormationPlus - Tous droits reserves</p>
+    </div>
+</footer>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Operation reussie!</span>
+</div>
+
+<!-- CLIENT AUTH MODAL -->
+<div class="modal" id="authModal">
+    <div class="modal-content" style="max-width:500px">
+        <div class="modal-header" style="background:linear-gradient(135deg,var(--primary),var(--secondary))">
+            <button class="modal-close" onclick="closeAuthModal('client')">&times;</button>
+            <h2 id="authTitle">Inscription Gratuite</h2>
+        </div>
+        <div class="modal-body">
+            <!-- Registration Form -->
+            <form id="authForm" onsubmit="event.preventDefault();registerUser()">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="regName" placeholder="Jean Dupont" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="jean@test.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe (min 4 caractères)</label>
+                    <input type="password" id="regPassword" placeholder="1234" required minlength="4">
+                </div>
+                <div class="form-group">
+                    <label>Confirmation mot de passe</label>
+                    <input type="password" id="regConfirmPassword" placeholder="1234" required minlength="4">
+                </div>
+                <button type="submit" class="submit-btn">S'inscrire Gratuitement</button>
+            </form>
+
+            <!-- Login Form -->
+            <form id="loginForm" style="display:none" onsubmit="event.preventDefault();loginUser()">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="jean@test.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="loginPassword" placeholder="1234" required>
+                </div>
+                <button type="submit" class="submit-btn">Se Connecter</button>
+            </form>
+
+            <p style="text-align:center;margin-top:1rem">
+                <a href="#" onclick="toggleAuthMode()" style="color:var(--primary)">Basculer inscription/connexion</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN AUTH MODAL -->
+<div class="modal" id="adminModal">
+    <div class="modal-content" style="max-width:500px">
+        <div class="modal-header" style="background:linear-gradient(135deg,#374151,#1f2937)">
+            <button class="modal-close" onclick="closeAuthModal('admin')">&times;</button>
+            <h2><i class="fas fa-shield-alt"></i> Espace Administrateur</h2>
+        </div>
+        <div class="modal-body">
+            <form onsubmit="event.preventDefault();loginAdmin()">
+                <div class="form-group">
+                    <label>Email Admin</label>
+                    <input type="email" id="adminEmail" placeholder="admin@formationplus.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="adminPassword" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#374151,#1f2937)">Se Connecter Admin</button>
+            </form>
+            <p style="text-align:center;margin-top:1rem;color:var(--light);font-size:0.9rem">
+               
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- CLIENT DASHBOARD -->
+<div class="dashboard" id="clientDashboard" style="display:none">
+    <div class="dashboard-header">
+        <h1><i class="fas fa-user-graduate"></i> Mon Espace Apprentissage</h1>
+        <p>Bienvenue, <span id="clientName"></span> (<span id="clientEmail"></span>)</p>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <i class="fas fa-book"></i>
+            <h3 id="statFormations">0</h3>
+            <p>Formations</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-check-circle"></i>
+            <h3 id="statComplete">0</h3>
+            <p>Complètes</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-chart-line"></i>
+            <h3 id="statProgress">0%</h3>
+            <p>Progression</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-certificate"></i>
+            <h3 id="statCertificates">0</h3>
+            <p>Certificats</p>
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2><i class="fas fa-graduation-cap"></i> Mes Formations</h2>
+        <div id="clientCourses" class="client-courses-list">
+        </div>
+    </div>
+
+    <div class="dashboard-section">
+        <h2><i class="fas fa-trophy"></i> Achievements</h2>
+        <div class="achievements-grid">
+            <div class="achievement-badge">
+                <i class="fas fa-star"></i>
+                <span>Premier Quiz</span>
+            </div>
+            <div class="achievement-badge">
+                <i class="fas fa-fire"></i>
+                <span>Série 3 jours</span>
+            </div>
+            <div class="achievement-badge">
+                <i class="fas fa-medal"></i>
+                <span>Formation Complète</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="dashboard admin-dashboard" id="adminDashboard" style="display:none">
+    <!-- Modern Header -->
+    <div class="dashboard-header-modern">
+        <div class="header-content">
+            <div class="header-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="header-text">
+                <h1>Panneau d'Administration</h1>
+                <p>Gestion complète des utilisateurs et statistiques en temps réel</p>
+            </div>
+        </div>
+        <div class="header-decoration">
+            <div class="decoration-line"></div>
+            <div class="decoration-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Stats Grid -->
+    <div class="dashboard-stats-modern">
+        <div class="stat-card-modern primary">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="adminTotalUsers">0</div>
+                <div class="stat-label">Total Utilisateurs</div>
+                <div class="stat-trend">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+12%</span>
+                </div>
+            </div>
+            <div class="stat-bg-pattern">
+                <div class="pattern-circle"></div>
+                <div class="pattern-circle small"></div>
+            </div>
+        </div>
+
+        <div class="stat-card-modern success">
+            <div class="stat-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="adminNewUsers">0</div>
+                <div class="stat-label">Nouvelles Inscriptions</div>
+                <div class="stat-trend positive">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>+8%</span>
+                </div>
+            </div>
+            <div class="stat-bg-pattern">
+                <div class="pattern-triangle"></div>
+            </div>
+        </div>
+
+        <div class="stat-card-modern info">
+            <div class="stat-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="adminActiveCourses">6</div>
+                <div class="stat-label">Formations Actives</div>
+                <div class="stat-trend">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Actif</span>
+                </div>
+            </div>
+            <div class="stat-bg-pattern">
+                <div class="pattern-square"></div>
+            </div>
+        </div>
+
+        <div class="stat-card-modern warning">
+            <div class="stat-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Taux de Satisfaction</div>
+                <div class="stat-trend positive">
+                    <i class="fas fa-star"></i>
+                    <span>Excellent</span>
+                </div>
+            </div>
+            <div class="stat-bg-pattern">
+                <div class="pattern-star"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Table Section -->
+    <div class="dashboard-section-modern">
+        <div class="section-header">
+            <div class="section-title">
+                <i class="fas fa-table"></i>
+                <h2>Tableau des Utilisateurs</h2>
+            </div>
+            <div class="section-actions">
+                <button class="btn-modern primary">
+                    <i class="fas fa-plus"></i>
+                    Ajouter Utilisateur
+                </button>
+                <button class="btn-modern secondary">
+                    <i class="fas fa-download"></i>
+                    Exporter
+                </button>
+            </div>
+        </div>
+
+        <div class="table-container-modern">
+            <div class="table-wrapper">
+                <table id="adminUsersTable" class="modern-table">
+                </table>
+            </div>
+        </div>
+
+        <!-- Quick Actions Panel -->
+        <div class="quick-actions">
+            <div class="action-card">
+                <i class="fas fa-user-edit"></i>
+                <h3>Modifier Utilisateur</h3>
+                <p>Éditer les informations d'un utilisateur existant</p>
+            </div>
+            <div class="action-card">
+                <i class="fas fa-trash-alt"></i>
+                <h3>Supprimer Utilisateur</h3>
+                <p>Retirer définitivement un utilisateur</p>
+            </div>
+            <div class="action-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Envoyer Notification</h3>
+                <p>Contacter tous les utilisateurs</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+</body>
+</html>
